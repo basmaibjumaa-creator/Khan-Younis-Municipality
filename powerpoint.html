@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز منشورات بلدية خان يونس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="css/bootstrap.min.css">
+     <link rel="stylesheet" href="css/color & nav & footter.css">
+     <link rel="stylesheet" href="css/publications.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="tabs-header">
+        <div class="tab-card active" onclick="openTab(event, 'general')">
+            <i class="fa-solid fa-house-chimney"></i>
+            <h3>عامة</h3>
+        </div>
+        <div class="tab-card" onclick="openTab(event, 'pdf')">
+            <i class="fa-solid fa-file-pdf"></i>
+            <h3>ملفات PDF</h3>
+        </div>
+        <div class="tab-card" onclick="openTab(event, 'magazines')">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>المجلات</h3>
+        </div>
+        <div class="tab-card" onclick="openTab(event, 'videos')">
+            <i class="fa-solid fa-circle-play"></i>
+            <h3>الفيديوهات</h3>
+        </div>
+    </div>
+
+    <div id="general" class="tab-content active">
+        <div class="table-wrapper">
+            <table class="custom-table">
+                <thead>
+                    <tr><th>العنوان</th><th style="width: 120px;">الإجراء</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الموقع الإلكتروني بحلته الجديدة</td>
+                        <td><a href="#" class="btn-view">مشاهدة</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="pdf" class="tab-content">
+        <div class="table-wrapper">
+            <table class="custom-table">
+                <thead>
+                    <tr><th>عنوان الملف</th><th style="width: 120px;">تحميل</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>بروشور مختبر الحاسوب</td>
+                        <td><a href="#" class="btn-view">مشاهدة</a></td>
+                    </tr>
+                    <tr>
+                        <td>بروشور المكتبة</td>
+                        <td><a href="#" class="btn-view">مشاهدة</a></td>
+                    </tr>
+                    <tr>
+                        <td>ميثاق المواطن لخدمة المياه
+                            <br><a href="#" class="sub-link">صفحة 1</a> <a href="#" class="sub-link">صفحة 2</a>
+                        </td>
+                        <td><span style="color: #999; font-size: 0.8rem;">انظر الروابط</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="magazines" class="tab-content">
+        <div class="table-wrapper">
+            <table class="custom-table">
+                <thead>
+                    <tr><th>اسم المجلة</th><th style="width: 120px;">تصفح</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>مجلة البلدية - العدد الأول</td>
+                        <td><a href="#" class="btn-view">مشاهدة</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="videos" class="tab-content">
+        <div class="table-wrapper">
+            <table class="custom-table">
+                <thead>
+                    <tr><th>عنوان الفيديو</th><th style="width: 120px;">عرض</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>فيديو تعريفي بالمشاريع القائمة</td>
+                        <td><a href="#" class="btn-view">مشاهدة</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/publications.js"></script>
+</body>
+</html>

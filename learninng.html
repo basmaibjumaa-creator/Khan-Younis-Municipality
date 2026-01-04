@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الوظائف الاحترافية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-main: #2d3436;
+            --bg-light: #f4f7f6;
+            --border-color: #dee2e6;
+            --primary: #1e272e;
+            --accent: #D81324;
+            --dark: #3f3f3f;
+            --light: #ffffff;
+            --transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body { font-family: 'Tajawal', sans-serif; background-color: var(--bg-light); color: var(--text-main); }
+
+        .hero-section {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            padding: 100px 20px;
+            border-bottom: 5px solid var(--accent);
+        }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(30, 39, 46, 0.95), rgba(30, 39, 46, 0.8)); }
+        
+        .glass-search {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .job-card {
+            background: var(--light);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .job-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .status-pulse { animation: pulse-red 2s infinite; }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(216, 19, 36, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(216, 19, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(216, 19, 36, 0); }
+        }
+
+        .info-tag {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Pagination Styling */
+        .page-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #4b5563;
+        }
+        .page-number.active {
+            background-color: var(--accent) !important;
+            color: white !important;
+            box-shadow: 0 8px 15px rgba(216, 19, 36, 0.3);
+        }
+        button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section text-center text-white relative">
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 px-4">
+            <h1 class="text-5xl font-900 mb-4">اكتشف شغفك <span class="text-[--accent]">المهني</span></h1>
+            <p class="text-gray-300">أكثر من 500 وظيفة شاغرة في كبرى الشركات العالمية</p>
+            
+            <div class="glass-search p-2 flex flex-wrap md:flex-nowrap items-center shadow-2xl">
+                <input type="text" placeholder="ابحث عن مسمى وظيفي أو شركة..." class="flex-grow bg-transparent px-6 py-3 outline-none text-white placeholder-gray-400">
+                <button class="bg-[--accent] w-14 h-14 rounded-full flex items-center justify-center mr-2 hover:rotate-90 transition-all duration-500">
+                    <i class="fas fa-search text-white"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 -mt-12 pb-20 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="job-card p-8 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center border border-slate-200">
+                                <i class="fas fa-building text-slate-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-800">شركة جوال</h4>
+                        </div>
+                        <span class="status-pulse bg-[--accent] text-white text-[10px] px-3 py-1 rounded-full font-bold">متاح للتقديم</span>
+                    </div>
+                    <h3 class="text-2xl font-900 mb-4 text-[--primary]">محلل بيانات أول</h3>
+                    <div class="grid grid-cols-2 gap-2 mb-6">
+                        <div class="info-tag"><i class="fas fa-map-marker-alt text-[--accent]"></i> رام الله</div>
+                        <div class="info-tag"><i class="fas fa-dollar-sign text-green-600"></i> $1200 - $1500</div>
+                    </div>
+                </div>
+                <a href="#" class="block bg-[--primary] hover:bg-[--accent] text-white text-center py-4 rounded-2xl font-bold transition-all">قدم طلبك الآن</a>
+            </div>
+        </div>
+
+        <div class="mt-16 flex justify-center gap-3">
+            <button id="prevBtn" class="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-400 hover:text-[--accent] flex items-center justify-center transition-all shadow-sm">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="flex bg-white p-1 rounded-2xl border border-slate-200 shadow-sm" id="pageContainer">
+                <span class="page-number active">1</span>
+                <span class="page-number">2</span>
+                <span class="page-number">3</span>
+            </div>
+            
+            <button id="nextBtn" class="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-400 hover:text-[--accent] flex items-center justify-center transition-all shadow-sm">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        const pages = document.querySelectorAll('.page-number');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+
+        function updatePagination() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentIndex);
+            });
+            
+            // تعطيل الأسهم إذا وصلنا للنهاية
+            prevBtn.disabled = (currentIndex === 0);
+            nextBtn.disabled = (currentIndex === pages.length - 1);
+        }
+
+        // عند الضغط على الأرقام
+        pages.forEach((page, index) => {
+            page.addEventListener('click', () => {
+                currentIndex = index;
+                updatePagination();
+            });
+        });
+
+        // سهم اليمين (السابق)
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updatePagination();
+            }
+        });
+
+        // سهم اليسار (التالي)
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < pages.length - 1) {
+                currentIndex++;
+                updatePagination();
+            }
+        });
+
+        // تهيئة البداية
+        updatePagination();
+    </script>
+</body>
+</html>

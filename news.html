@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أخبار البلدية - الموقع الرسمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/color & nav & footter.css">
+    <link rel="stylesheet" href="css/news.css">
+</head>
+<body>
+    <!-- مؤثرات الجسيمات المتحركة -->
+    <div class="particles-bg" id="particlesBg"></div>
+
+    <!-- الشريط العلوي -->
+    <header class="header" id="mainHeader">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-city"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>بلدية المدينة العصرية</h1>
+                    <p>نحو مدينة أكثر جمالاً ورقياً</p>
+                </div>
+            </div>
+            <div class="date-time">
+                <div id="currentDate"></div>
+                <div id="currentTime"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- عنوان الصفحة -->
+        <div class="page-title">
+            <h2><i class="far fa-newspaper"></i> آخر الأخبار البلدية</h2>
+            <p>تابع أحدث أخبار ومشاريع البلدية لتطوير المدينة وخدمة المواطنين. نعمل من أجلكم لنكون دوماً عند حسن ظنكم.</p>
+        </div>
+
+        <!-- شبكة عرض الأخبار -->
+        <div class="news-grid" id="newsGrid">
+            <!-- سيتم إضافة الأخبار ديناميكياً -->
+        </div>
+
+        <!-- صفحة تفاصيل الخبر -->
+        <div class="news-detail" id="newsDetail">
+            <!-- سيتم عرض تفاصيل الخبر هنا -->
+        </div>
+
+        <!-- قسم الإحصاءات -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number" id="newsCount">0</div>
+                <div class="stat-text">خبر منشور</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="projectCount">0</div>
+                <div class="stat-text">مشروع منفذ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="serviceCount">0</div>
+                <div class="stat-text">خدمة إلكترونية</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="satisfactionRate">0%</div>
+                <div class="stat-text">رضا المواطنين</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">
+                    <i class="fas fa-city"></i>
+                </div>
+                <h2>بلدية المدينة العصرية</h2>
+            </div>
+            <p>هاتف: 1234567 | فاكس: 7654321 | البريد الإلكتروني: info@moderncity.gov</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">الرئيسية</a>
+                <a href="#" class="footer-link">عن البلدية</a>
+                <a href="#" class="footer-link">الخدمات الإلكترونية</a>
+                <a href="#" class="footer-link">المشاريع</a>
+                <a href="#" class="footer-link">الاتصال بنا</a>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="copyright">جميع الحقوق محفوظة © بلدية المدينة العصرية 2023</p>
+        </div>
+    </footer>
+    <script src="js/layout.js"></script>
+     <script src="js/news.js"></script>
+   
+</body>
+</html>

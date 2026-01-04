@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة التوظيف المتقدمة</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Frameworks -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/color & nav & footter.css">
+    <link rel="stylesheet" href="css/findJob.css">
+</head>
+<body>
+
+<header class="hero-section text-center text-white">
+    <div class="hero-overlay"></div>
+
+    <div class="relative z-10 w-full max-w-4xl px-6">
+        <h1 class="text-6xl font-900 tracking-tight mb-6 entrance-anim delay-1">
+            الوظائف <span class="text-red-500">الشاغرة</span>
+        </h1>
+
+        <p class="text-xl text-gray-300 mb-10 entrance-anim delay-2">
+            المنصة الأولى لربط الكفاءات الفلسطينية بأكبر المؤسسات الدولية والمحلية
+        </p>
+
+        <div class="glass-search p-3 flex flex-wrap md:flex-nowrap gap-3 entrance-anim delay-3">
+            <div class="flex-grow flex items-center bg-white/10 rounded-xl px-4">
+                <i class="fas fa-search text-gray-400"></i>
+                <input type="text"
+                       placeholder="المسمى الوظيفي (مثلاً: مهندس برمجيات)"
+                       class="w-full bg-transparent p-4 outline-none text-white placeholder-gray-400">
+            </div>
+
+            <button class="bg-red-500 hover:bg-red-600 px-8 py-4 rounded-xl font-bold transition-all">
+                بحث متقدم
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 -mt-20 pb-32 relative z-20">
+
+    <!-- FILTER -->
+    <div class="flex gap-4 mb-10 overflow-x-auto pb-4 no-scrollbar">
+        <button class="bg-white px-6 py-2 rounded-full shadow-sm border">الكل</button>
+        <button class="bg-white px-6 py-2 rounded-full shadow-sm border">تكنولوجيا المعلومات</button>
+        <button class="bg-white px-6 py-2 rounded-full shadow-sm border">إدارة وهندسة</button>
+        <button class="bg-white px-6 py-2 rounded-full shadow-sm border">عمل عن بعد</button>
+    </div>
+
+    <!-- JOBS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Job Card -->
+        <div class="job-card p-8 entrance-anim delay-4">
+            <h3 class="text-2xl font-900 mb-4">كبير محللي البيانات الرقمية</h3>
+            <p class="text-slate-500 mb-6">
+                نبحث عن خبير يمتلك القدرة على قراءة المستقبل من خلال البيانات.
+            </p>
+            <a href="#" class="block text-center bg-slate-900 text-white py-4 rounded-xl font-bold">
+                تقديم الطلب
+            </a>
+        </div>
+
+        <!-- Job Card -->
+        <div class="job-card p-8 entrance-anim delay-5">
+            <h3 class="text-2xl font-900 mb-4">مدير العلاقات البنكية الدولية</h3>
+            <p class="text-slate-500 mb-6">
+                إدارة التواصل مع المؤسسات المالية العالمية.
+            </p>
+            <a href="#" class="block text-center border-2 border-slate-900 py-4 rounded-xl font-bold">
+                عرض التفاصيل
+            </a>
+        </div>
+
+        <!-- Archived -->
+       <div class="job-card locked-card p-8">
+    <div class="lock-icon">
+        <i class="fas fa-lock"></i>
+    </div>
+
+    <div class="text-center py-10">
+        <h3 class="text-xl font-bold text-slate-400 mb-2">
+            مطور أنظمة Node.js
+        </h3>
+        <p class="text-slate-400 text-xs italic">
+            التقديم مغلق حالياً بسبب اكتمال العدد
+        </p>
+    </div>
+</div>
+
+
+    </div>
+    <!-- PAGINATION -->
+<div class="mt-20 flex flex-col items-center gap-6">
+    <div class="flex items-center gap-2">
+        <!-- زر التالي -->
+        <button class="w-12 h-12 rounded-xl border border-slate-200 bg-white flex items-center justify-center hover:bg-slate-900 hover:text-white transition-all shadow-sm">
+            <i class="fas fa-chevron-right text-xs"></i>
+        </button>
+
+        <!-- أزرار الصفحات -->
+        <div class="flex gap-1 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200">
+            <button class="pagination-btn w-10 h-10 rounded-lg bg-red-500 text-white font-bold text-sm">1</button>
+            <button class="pagination-btn w-10 h-10 rounded-lg text-slate-400 hover:bg-slate-50 font-bold text-sm transition-all">2</button>
+            <button class="pagination-btn w-10 h-10 rounded-lg text-slate-400 hover:bg-slate-50 font-bold text-sm transition-all">3</button>
+        </div>
+
+        <!-- زر السابق -->
+        <button class="w-12 h-12 rounded-xl border border-slate-200 bg-white flex items-center justify-center hover:bg-slate-900 hover:text-white transition-all shadow-sm">
+            <i class="fas fa-chevron-left text-xs"></i>
+        </button>
+    </div>
+
+    <p class="text-slate-400 text-xs font-bold tracking-tighter">
+        عرض 1-6 من أصل 128 وظيفة متوفرة
+    </p>
+</div>
+
+</main>
+
+
+<!-- Scripts -->
+<script src="js/layout.js"></script>
+<script src="js/findJob.js"></script>
+
+</body>
+</html>

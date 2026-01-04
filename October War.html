@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلدية خان يونس | مرصد الأضرار</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/color & nav & footter.css">
+    <link rel="stylesheet" href="css/October War.css">
+</head>
+<body>
+
+<div class="damage-monitor-container">
+    <header class="main-header">
+        <h1>مرصد الأضرار والعمل الميداني</h1>
+        <div class="header-line"></div>
+    </header>
+
+    <div class="sectors-grid" id="main-grid">
+        </div>
+
+    <div id="display-panel" class="main-display-panel">
+        
+        <div class="slider-section">
+            <div class="slider-header">
+                <h3><i class="fas fa-camera-retro"></i> أضرار قطاع المياه</h3>
+                <div class="slider-nav">
+                    <button onclick="moveSlider(-470)"><i class="fas fa-arrow-right"></i></button>
+                    <button onclick="moveSlider(470)"><i class="fas fa-arrow-left"></i></button>
+                </div>
+            </div>
+            <div class="custom-slider" id="image-scroll-container">
+                </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="desc-side">
+                <h3 id="view-title">...</h3>
+                <p id="view-desc">...</p>
+                 <div class="links-areas">
+                        <a href="#" id="link-work-vid" class="btn-intervs vid"><i class="fab fa-youtube"></i> فيديو العمل</a>
+                        <a href="#" id="link-work-pdf" class="btn-intervs pdf"><i class="fas fa-file-pdf"></i> تقرير الإنجاز</a>
+                        <a href="#" id="link-work-img" class="btn-intervs img"><i class="fas fa-swatchbook"></i> تصاميم الميدان</a>
+                    </div>
+            </div>
+            <div class="numbers-side">
+                <div class="stat-box">
+                    <span id="stat-1" class="stat-num red-text">0</span>
+                    <span class="stat-label">حجم التدمير</span>
+                </div>
+                <div class="v-line"></div>
+                <div class="stat-box">
+                    <span id="stat-2" class="stat-num dark-text">0</span>
+                    <span class="stat-label">خارج الخدمة</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="intervention-card">
+            <div class="card-inner">
+                <div class="card-top">
+                    <div class="title-area">
+                        <span class="mini-badge">التدخلات</span>
+                    </div>
+        
+                    <div class="links-area">
+                        <a href="#" id="link-work-vid" class="btn-interv vid"><i class="fab fa-youtube"></i> فيديو العمل</a>
+                        <a href="#" id="link-work-pdf" class="btn-interv pdf"><i class="fas fa-file-pdf"></i> تقرير الإنجاز</a>
+                        <a href="#" id="link-work-img" class="btn-interv img"><i class="fas fa-swatchbook"></i> تصاميم الميدان</a>
+                    </div>
+                </div>
+                        <!-- <h4>ماذا فعلنا حتى الآن؟</h4> -->
+
+                <p id="view-interv" class="interv-text">...</p>
+            </div>
+            <i class="fas fa-screwdriver-wrench bg-maintenance-icon"></i>
+        </div>
+    </div>
+</div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/October War.js"></script>
+</body>
+</html>

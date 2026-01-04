@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قرارات المجلس البلدي - خان يونس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --text-main: #2d3436;
+            --bg-light: #f8fafc;
+            --border-color: #dee2e6;
+            --primary: #1e272e;
+            --accent: #D81324;
+            --dark: #3f3f3f;
+            --light: #ffffff;
+            --transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header-section h1 {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- نظام المربعات مع الهافر الصاعد --- */
+        .grid-decisions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .decision-card {
+            background: var(--light);
+            height: 300px; /* طول ثابت للمربع */
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        /* الأيقونة والعنوان في الحالة العادية */
+        .card-front {
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .card-front i {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .card-front h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* الطبقة التي تظهر من الأسفل (The Overlay) */
+        .card-overlay {
+            position: absolute;
+            bottom: -100%; /* مختفية تحت المربع */
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary); /* لون الخلفية عند الهافر */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .card-overlay h3 {
+            color: var(--light);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .card-overlay p, .card-overlay li {
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .card-overlay ul {
+            padding-right: 20px;
+            margin: 0;
+        }
+
+        /* --- تأثير الهافر (Magic) --- */
+        .decision-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .decision-card:hover .card-overlay {
+            bottom: 0; /* تصعد للمكان الصحيح */
+        }
+
+        .decision-card:hover .card-front {
+            transform: translateY(-20px);
+            opacity: 0; /* تختفي الواجهة الأمامية بسلاسة */
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 50px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+        .back-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header-section">
+        <h1>جلسة المجلس البلدي رقم (5/2022)</h1>
+        <p style="color: var(--dark); font-weight: 600;">مرر الماوس فوق المربعات لقراءة التفاصيل</p>
+    </div>
+
+    <div class="grid-decisions">
+        <div class="decision-card">
+            <div class="card-front">
+                <i class="fas fa-file-invoice"></i>
+                <h3>معاملات تنظيمية</h3>
+            </div>
+            <div class="card-overlay">
+                <h3>معاملات تنظيمية</h3>
+                <p>بصفته اللجنة المحلية للأبنية والتنظيم، قرر المجلس البلدي اعتماد توصيات لجنة التنظيم حول المعاملات التنظيمية لعدد (33) معاملة تنظيمية لخدمة مواطنينا.</p>
+            </div>
+        </div>
+
+        <div class="decision-card">
+            <div class="card-front">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>ملفات تخطيط</h3>
+            </div>
+            <div class="card-overlay">
+                <h3>ملفات تخطيط</h3>
+                <p>تمت دراسة ملفات تنظيم شوارع وممرات ودراسة طلبات إعادة نظر لعدد (12) طلب، بهدف تحسين المظهر الحضري وتسهيل حركة المرور.</p>
+            </div>
+        </div>
+
+        <div class="decision-card">
+            <div class="card-front">
+                <i class="fas fa-cogs"></i>
+                <h3>مواضيع إدارية</h3>
+            </div>
+            <div class="card-overlay">
+                <h3>مواضيع إدارية</h3>
+                <ul>
+                    <li>إقرار المرحلة الأولى من التدوير الإداري.</li>
+                    <li>عرض التقرير المالي الدوري.</li>
+                    <li>المصادقة على اتفاقيات تعويض.</li>
+                    <li>إعادة تشكيل لجنة فتح الشوارع.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="#" class="back-link">⬅ العودة إلى قائمة الجلسات والقرارات</a>
+    </div>
+</div>
+
+</body>
+</html>
