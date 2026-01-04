@@ -1,0 +1,670 @@
+
+        body { margin: 0; font-family: 'Cairo', sans-serif; overflow-x: hidden; background: var(--bg-light); }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        .hero-slide.active { opacity: 1; }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgb(0 0 0 / 68%) 20%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        .hero-content {
+            position: relative; z-index: 5;
+            color: var(--accent); max-width: 650px;
+            transform: translateY(40px); opacity: 0; transition: 0.7s 0.3s;
+        }
+
+        .hero-slide.active .hero-content { transform: translateY(0); opacity: 1; }
+
+        .hero-content h1 { line-height: 1.4; margin-bottom: 15px; color: var(--light); font-size: 2.2rem;}
+        .para-text{font-size: 1.4rem; color: var(--light);}
+        
+        /* الأسهم الجانبية - تم تصحيح مكانها */
+        .side-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px; /* مسافة آمنة من الحواف */
+            transform: translateY(-50%);
+            z-index: 20;
+            pointer-events: none; /* لكي لا تعيق الضغط على ما خلفها */
+        }
+
+        .s-arrow {
+            width: 55px; height: 55px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+            pointer-events: auto; /* إعادة تفعيل الضغط */
+        }
+
+        .s-arrow:hover { 
+            background: var(--accent); 
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* الكروت السفلية - 5 قطع نحيفة */
+        .hero-navs-wrapper {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* تقسيم متساوي لـ 5 أزرار */
+            z-index: 25;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .navs-items {
+            padding:2rem;
+            color: white;
+            cursor: pointer;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+            position: relative;
+            text-align: center;
+        }
+
+        .navs-items:last-child { border-left: none; }
+
+        .navs-items h4 {color: var(--light); font-size: 0.9rem; margin: 0; transition: 0.3s; }
+        .navs-items.active h4 { opacity: 1; color: var(--accent); color: var(--light);}
+
+        /* خط التحميل (Progress Line) */
+        .progress-bar {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.1s linear;
+        }
+
+        .navs-items.active .progress-bar {
+            width: 100%;
+            transition: width 5s linear; /* مدة بقاء السلايدر */
+        }
+
+        .navs-items:hover { background: var(--accent);  }
+
+        /* --- Section Say Presdent --- */
+        .mayor-section {
+            padding: 4rem;
+            display: flex;
+            gap: 50px;
+            background: #fff;
+            align-items: center;
+        }
+        .mayor-info { flex: 1.2; }
+        .mayor-image-container { flex: 1; position: relative; }
+
+        .welcome-tag { color: #d32f2f; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .main-title {  color: var(--text-main); margin: 15px 0;  }
+        .description { color: #666; line-height: 1.8; margin-bottom: 25px; }
+        
+        .signature-box { display: flex; align-items: center; gap: 30px; margin-top: 30px; }
+        .signature-img { width: 150px; filter: grayscale(1); }
+
+        /* الكروت الصغيرة */
+        .info-cards { display: flex; gap: 20px; margin-top: 40px; }
+        .i-card {
+            border-right: 4px solid var(--accent);
+            flex: 1; padding: 20px; background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 10px; display: flex; align-items: center; gap: 15px;
+            transition: 0.3s;
+
+        }
+        .i-card:hover { transform: translateY(-10px); background-color: var(--accent); color: var(--light);}
+        .cv{color: var(--text-main);}
+
+        /* صورة العمدة وتأثير الاقتباس */
+        .mayor-img { width: 100%; border-radius: 5px; box-shadow: 20px 20px 0px #f0f0f0; }
+        .quote-box {
+            position: absolute; bottom: -20px; left: -20px;
+            background: #fff; padding: 25px; width: 80%;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-bottom: 4px solid #d32f2f;
+        }
+
+        .quote-box p{color: var(--text-main); margin: 0; font-weight: bold; line-height: 1.4;}
+
+        /* أنيميشن الظهور */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- تأثير صورة المهندس والسوشيال ميديا --- */
+.mayor-card-wrapper {
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden; /* لإخفاء السوشيال ميديا وهي خارج الكادر */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.mayor-social-slide {
+    position: absolute;
+    top: 0;
+    left: -70px; /* البداية من خارج الصورة جهة اليسار */
+    width: 60px;
+    height: 100%;
+    background: rgba(212, 19, 36, 0.9); /* اللون الأحمر الخاص بكِ */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* حركة مرنة */
+    z-index: 10;
+}
+
+.mayor-card-wrapper:hover .mayor-social-slide {
+    left: 0; /* الدخول عند الهافر */
+}
+
+.mayor-social-slide a {
+    color: white;
+    font-size: 1.3rem;
+    transition: 0.3s;
+}
+
+.mayor-social-slide a:hover {
+    transform: scale(1.4);
+    color: #ffeb3b; /* يلمع بالأصفر عند الهافر */
+}
+
+/* --- تأثير الإطار السحري للاقتباس --- */
+.magic-border {
+    /* position: relative; */
+    background: #fff;
+    padding: 25px !important;
+    overflow: hidden;
+    margin-top: -30px; /* ليتداخل قليلاً مع الصورة بشكل جمالي */
+    z-index: 5;
+    border: 1px solid #f0f0f0; /* إطار خفيف جداً في البداية */
+}
+
+.m-line {
+    position: absolute;
+    background: #d32f2f; /* اللون الأحمر */
+    transition: all 0.5s ease;
+}
+
+/* تجهيز الاتجاهات الأربعة */
+.l-top { top: 0; left: -100%; width: 100%; height: 3px; }
+.l-bottom { bottom: 0; right: -100%; width: 100%; height: 3px; }
+.l-right { right: 0; top: -100%; width: 3px; height: 100%; }
+.l-left { left: 0; bottom: -100%; width: 3px; height: 100%; }
+
+/* حركة الرسم عند الهافر */
+.magic-border:hover .l-top { left: 0; }
+.magic-border:hover .l-bottom { right: 0; }
+.magic-border:hover .l-right { top: 0; }
+.magic-border:hover .l-left { bottom: 0; }
+
+.magic-border p {
+    transition: 0.4s;
+    font-style: italic;
+    color: #444;
+}
+
+.magic-border:hover p {
+    color: #000;
+    transform: scale(1.02);
+}
+
+        /* News //////////////////////////////////////////// */
+    .news-section {
+        padding-top: 2rem;
+        background: #fdfdfd;
+        margin: auto;
+    }
+
+    .news-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .title-line {
+        width: 80px;
+        height: 4px;
+        background: var(--accent);
+        margin: 20px auto;
+        border-radius: 2px;
+    }
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .news-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+        transition: all 0.4s ease;
+        border: 1px solid #eee;
+    }
+
+    .news-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+        border-color: var(--primary);
+    }
+
+    .news-img {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .news-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+    }
+
+    .news-card:hover .news-img img {
+        transform: scale(1.1);
+    }
+
+    .news-date {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        background: var(--primary);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+
+    .news-info {
+        padding: 25px;
+    }
+
+    .news-info h3 {
+        color: var(--text-main);
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+
+    .news-info p {
+        color: #777;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .read-more {
+        color: var(--dark-blue);
+        text-decoration: none;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+    }
+
+    .read-more:hover {
+        color: var(--primary);
+        gap: 15px;
+    }
+
+    :root {
+        --text-main: #2d3436;
+        --bg-light: #f8fafc;
+        --border-color: #dee2e6;
+        --primary: #1e272e;
+        --accent: #D81324;
+        --dark: #3f3f3f;
+        --gray: #718096;
+        --light: #ffffff;
+        --transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+        --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .compact-stats {
+        background: var(--primary);
+        margin-top: 3.4rem; /* ارتفاع بسيط جداً */
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.4rem;
+    }
+
+    .stats-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .stat-mini {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: var(--transition);
+    }
+
+    .stat-mini:hover {
+        transform: translateY(-3px);
+    }
+
+    .stat-icon-small {
+        width: 45px;
+        height: 45px;
+        background: var(--bg-light);
+        color: var(--accent); /* لمسة اللون الأحمر */
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: var(--transition);
+    }
+
+    .stat-mini:hover .stat-icon-small {
+        background: var(--accent);
+        color: var(--light);
+    }
+
+    .number-row {
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+    }
+
+    .number-row h5 {
+        /* font-size: 1.8rem; */
+        /* font-weight: 900; */
+        color: var(--text-main);
+        margin: 0;
+    }
+
+    .number-row span {
+        color: var(--accent);
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .stat-text p {
+        color: var(--light);
+        font-size: 0.85rem;
+        margin: 0;
+        font-weight: 400;
+    }
+    .counter{ color: var(--light); padding-left: 10px;}
+
+    /* فواصل أنيقة بين الأرقام */
+    .stat-divider {
+        width: 1px;
+        height: 40px;
+        background: var(--border-color);
+    }
+
+    @media (max-width: 768px) {
+        .stats-wrapper { flex-direction: column; gap: 30px; }
+        .stat-divider { display: none; }
+    }
+
+    /* Section Projects */
+/*      
+            body {
+            background-color: var(--bg-light);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 50px 0;
+         
+        } */
+
+        /* حاوية التبويب */
+        .tabs-wrapper {
+            
+            margin-bottom: 50px;
+            background: #e2e8f0;
+            padding: 5px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .t-btn {
+            padding: 12px 30px;
+            border: none;
+            background: none;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            color: var(--gray);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .t-btn.active {
+            background: var(--light);
+            color: var(--accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* شبكة المشاريع */
+        .p-grid {
+            display: flex;
+            margin: auto;
+            gap: 30px;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .p-item {
+            position: relative;
+            height: 480px;
+            border-radius: 24px;
+            overflow: hidden;
+            display: none; /* يتم التحكم به عبر JS */
+            box-shadow: var(--card-shadow);
+        }
+
+        .p-item.show {
+            display: block;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .p-image {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .p-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        /* صندوق المعلومات المتحرك */
+        .p-content-box {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--light);
+            padding: 25px;
+            border-radius: 20px;
+            transform: translateY(95px); /* إخفاء التفاصيل جزئياً */
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .p-item:hover .p-content-box {
+            transform: translateY(0);
+        }
+
+        .p-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .p-main-info h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .p-main-info p {
+            margin: 5px 0 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* التفاصيل المخفية */
+        .p-hidden-details {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            opacity: 0;
+            transition: 0.3s;
+            /* display: grid; */
+            /* grid-template-columns: 1fr 1fr; */
+            /* gap: 10px; */
+        }
+
+        .p-item:hover .p-hidden-details {
+            opacity: 1;
+        }
+
+        .detail {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail i { color: var(--accent); width: 15px; }
+        /* .detail span { font-weight: bold; } */
+
+        /* الـ Tooltip (المسج) الزر الأحمر */
+        .cost-trigger {
+            position: absolute;
+            top: -25px;
+            left: 25px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(216, 19, 36, 0.3);
+            transition: 0.3s;
+        }
+
+        .cost-trigger:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* تصميم فقاعة المسج */
+        .cost-trigger::after {
+            content: attr(data-msg);
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--primary);
+            color: var(--light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        h6{color: var(--text-main);}
+
+        .cost-trigger::before {
+            content: '';
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: var(--primary);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .cost-trigger:hover::after, 
+        .cost-trigger:hover::before {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+
+        /* لمسة Gemini للتوهج الحواف */
+.p-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 2px; /* سمك الإطار المتوهج */
+    background: linear-gradient(45deg, transparent, var(--accent), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 3;
+}
+
+.p-item:hover::after {
+    opacity: 1;
+}
+
+/* End Section Projects */

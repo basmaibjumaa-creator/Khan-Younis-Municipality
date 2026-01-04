@@ -1,0 +1,8 @@
+        body { font-family: 'cairo', sans-serif; background-color: var(--bg-light); color: #374151; scroll-behavior: smooth; }
+        .hero-gradient { background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%); }
+        .allcontent{margin-top: 8.5rem;}
+        .section-card { background: var(--light); border: 1px solid #f1f1f1; border-radius: 12px; transition: all 0.3s ease; }
+        .section-card:hover { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+        .list-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+        .dot { min-width: 10px; height: 10px; background: #dc2626; border-radius: 50%; margin-top: 8px; }
+        .status-badge { background: var(--bg-light); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; border: 1px solid var(--bg-light); }

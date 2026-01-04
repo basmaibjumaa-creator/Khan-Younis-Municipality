@@ -1,0 +1,130 @@
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg-light); color: #333; line-height: 1.6; }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: var(--light);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Hero */
+        .hero {
+            height: 200px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            margin-bottom: 30px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 3fr 1.2fr;
+            gap: 25px;
+            padding: 0 20px 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        h1{
+            color: var(--light);
+        }
+        h4{
+            color: var(--light);
+        }
+
+        h2.title {
+            color: var(--primary);
+            border-right: 5px solid var(--accent);
+            padding-right: 15px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .fa-check-circle{
+            margin-left: 10px;
+            color: var(--accent);
+        }
+        .sec{
+            text-align: right;
+        }
+
+        /* منطقة السكرول للمهام */
+        .tasks-scroll-container {
+            height: 450px; /* التحكم في طول الصندوق */
+            overflow-y: auto;
+            padding-left: 10px;
+            margin-top: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: var(--bg-light);
+        }
+
+        /* تصميم شريط التمرير (Scrollbar) */
+        .tasks-scroll-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .tasks-scroll-container::-webkit-scrollbar-track {
+            background: var(--bg-light);
+            border-radius: 10px;
+        }
+        .tasks-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .task-list { list-style: none; }
+        .task-list li {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: 0.3s;
+        }
+        .task-list li:hover { background: var(--light) transform translateX(-5px); }
+        .task-list li i { color: var(--accent); margin-top: 5px; }
+
+        /* Sidebar */
+        .sidebar-item {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .btn-emergency {
+            background: var(--accent);
+            color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 992px) {
+            .container { grid-template-columns: 1fr; }
+        }

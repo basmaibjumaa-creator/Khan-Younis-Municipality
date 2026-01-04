@@ -1,0 +1,85 @@
+/* ===== قاعدة أساسية ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Tajawal", sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* ===== رأس الصفحة ===== */
+.main-header {
+  background: linear-gradient(90deg, #009688, #00796b);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.main-header h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.main-header p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* ===== المحتوى ===== */
+.content {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.text-section p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+/* ===== التذييل ===== */
+.main-footer {
+  background: #004d40;
+  color: #eee;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.main-footer a {
+  color: #80cbc4;
+  text-decoration: none;
+}
+
+.main-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .main-header h1 {
+    font-size: 28px;
+  }
+
+  .main-header p {
+    font-size: 16px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .text-section p {
+    font-size: 16px;
+  }
+}

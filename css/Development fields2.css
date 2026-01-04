@@ -1,0 +1,193 @@
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ترويسة متماشية مع هوية البلدية */
+        .header {
+            background: var(--light);
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            border-right: 8px solid var(--accent); /* لمسة اللون الأحمر */
+            animation: fadeInDown 0.8s var(--transition);
+        }
+
+        .header h2 {
+            font-weight: 900;
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .header p {
+            color: var(--dark);
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* المربعات الرئيسية */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .sector-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            margin-bottom: 12px;
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        /* استخدام اللون الأساسي والأكسنت في البطاقات */
+        .sector-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0; width: 0; height: 4px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .sector-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .sector-card:hover::after {
+            width: 100%;
+        }
+
+        .sector-card i.main-icon {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .sector-card:hover i.main-icon {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .sector-card h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .sector-card ul { padding: 0; list-style: none; margin: 0; }
+
+        .sector-card li {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .sector-card li::before {
+            content: '\f105';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-left: 10px;
+            color: var(--accent);
+        }
+
+        /* الأكورديون */
+        .accordion {
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        .acc-item {
+            background: var(--light);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .acc-header {
+            width: 100%;
+            padding: 20px 25px;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--primary);
+        }
+
+        .acc-header i.chevron {
+            transition: var(--transition);
+            color: var(--accent);
+        }
+
+        .acc-item.active {
+            border-color: var(--primary);
+        }
+
+        .acc-item.active i.chevron { transform: rotate(180deg); }
+
+        .acc-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            background: #fdfdfd;
+        }
+
+        .meeting-grid {
+            padding: 20px 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .meeting-box {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border-right: 4px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .meeting-box:hover {
+            border-right-color: var(--accent);
+            background: var(--light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .meeting-box span.count {
+            background: var(--primary);
+            color: var(--light);
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }

@@ -1,0 +1,152 @@
+
+
+/* ================= GLOBAL ================= */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+.allcontents{
+    margin-top: 8rem;
+}
+/* ================= LOADER ================= */
+.edu-loader {
+    position: fixed;
+    inset: 0;
+    background: var(--light);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.edu-loader h1 {
+    color: var(--dark);
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+/* حركة القلم */
+.pen-svg {
+    width: 120px;
+    position: absolute;
+    right: -150px;
+    animation: drawAction 2s ease-in-out forwards;
+}
+
+.pen-svg path:first-child,
+.pen-svg path:last-child {
+    fill: var(--primary);
+}
+
+.pen-svg path:nth-child(2) {
+    fill: var(--accent);
+}
+
+@keyframes drawAction {
+    0% { right: -150px; }
+    50% { right: 45%; transform: rotate(-20deg); }
+    100% { right: 110%; }
+}
+
+/* ================= FLOATING BOOKS ================= */
+.floating-book {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: rgba(30, 39, 46, 0.08);
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+    z-index: -1;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 850px;
+    margin: 60px auto;
+    background: var(--light);
+    padding: 40px;
+    border-radius: 0 50px 0 50px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-right: 12px solid var(--primary);
+}
+
+/* ================= HEADER ================= */
+.header {
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: var(--primary);
+    margin: 0;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
+.header p {
+    color: #666;
+    /* font-weight: bold; */
+}
+
+/* ================= SECTION ================= */
+section h2 {
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+section h2::before {
+    content: "";
+    width: 18px;
+    height: 24px;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+}
+
+section p {
+    font-size: 18px;
+    line-height: 2;
+    color: #444;
+    text-align: justify;
+}
+
+/* ================= GALLERY ================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+}
+
+

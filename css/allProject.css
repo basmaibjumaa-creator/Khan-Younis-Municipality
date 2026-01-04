@@ -1,0 +1,29 @@
+        body { font-family: 'Tajawal', sans-serif; background-color: var(--bg-light); }
+        .container { max-width: 1200px; margin: 0 auto; margin-top: 8rem;}
+        header { text-align: center; margin-bottom: 40px; }
+        .main-title { color: var(--primary);font-weight: 800; padding-bottom: 1rem; }
+
+        /* Tabs */
+        .project-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; background: white; padding: 10px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: inline-flex; position: relative; left: 50%; transform: translateX(-50%); }
+        .tab-btn { padding: 12px 30px; border: none; background: none; font-family: 'Tajawal', sans-serif; font-weight: 700; cursor: pointer; border-radius: 40px; transition: 0.3s; color: var(--primary); }
+        .tab-btn.active { background: var(--accent); color: var(--light); }
+
+        /* Table */
+        .table-container { background: var(--light);; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); min-height: 350px; }
+        table { width: 100%; border-collapse: collapse; text-align: right; }
+        thead { background-color: var(--bg-light);; }
+        th { padding: 20px; color: var(--primary); font-weight: 900; border-bottom: 2px solid #eee; }
+        td { padding: 18px 20px; border-bottom: 1px solid var(--bg-light); }
+        tr:hover { background-color:var(--bg-light); }
+        .price-tag { color: var(--accent); font-weight: 700; }
+        .badge-domain { padding: 5px 12px; border-radius: 5px; font-size: 0.8rem; background: #eee; color: #555; }
+
+        /* Pagination */
+        .pagination { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 30px; }
+        .page-link { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 12px; text-decoration: none; color: var(--primary); font-weight: 700; transition: 0.3s; border: 1px solid #ddd; cursor: pointer; }
+        .page-link.active, .page-link:hover:not(.disabled) { background: var(--accent); color: var(--light); border-color: var(--accent); transform: translateY(-3px); }
+        .page-link.disabled { opacity: 0.4; cursor: not-allowed; background: #eee; }
+
+        /* Animation */
+        .fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

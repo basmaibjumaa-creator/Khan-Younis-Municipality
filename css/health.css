@@ -1,0 +1,185 @@
+/* --- الإعدادات العامة --- */
+body {
+    background-color: #fcfcfc; /* خلفية الصفحة هادئة جداً ليرز المربع الأبيض */
+    font-family: 'Cairo', sans-serif;
+    color: #1e272e;
+}
+.allcontent{margin-top: 8rem;}
+/* --- الحاوية الرئيسية (المربع الأبيض) --- */
+.main-official-card {
+    background: #ffffff;
+    border-radius: 30px; /* حواف مستديرة فخمة */
+    border: 1px solid #eef1f4;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05); /* ظل ناعم يعطي عمق للمربع */
+    overflow: hidden;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    padding: 0;
+    transition: transform 0.3s ease;
+}
+
+/* حركة بسيطة عند مرور الماوس على المربع */
+.main-official-card:hover {
+    transform: translateY(-5px);
+}
+
+/* --- رأس الصفحة داخل المربع --- */
+.card-header-section {
+    padding: 50px 40px 30px;
+    text-align: center;
+}
+
+.header-title {
+    font-weight: 900;
+    font-size: 2.8rem;
+    color: #1e272e;
+    margin-bottom: 15px;
+}
+
+.text-muted {
+    font-size: 1.1rem;
+    color: #7f8c8d !important;
+}
+
+/* --- السلايدر (التمرير) المطور --- */
+.custom-slider {
+    margin: 0 40px; /* جعل السلايدر داخل المربع بمسافة جمالية */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+
+.carousel-control-prev, 
+.carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent); /* التأكد من استخدام اللون الأحمر */
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.9;
+    border: 2px solid #fff;
+    z-index: 10;
+}
+
+/* السهم الذي يعيد للخلف (يجب أن يكون على اليمين في العربي) */
+.carousel-control-prev {
+    right: 20px !important;
+    left: auto !important;
+}
+
+/* السهم الذي يذهب للأمام (يجب أن يكون على اليسار في العربي) */
+.carousel-control-next {
+    left: 20px !important;
+    right: auto !important;
+}
+
+/* إصلاح اتجاه رؤوس الأسهم (الأيقونات نفسها) */
+.carousel-control-prev-icon {
+    transform: rotate(0deg); /* إذا وجدته مقلوباً جرب 180deg */
+}
+
+.carousel-control-next-icon {
+    transform: rotate(0deg); /* إذا وجدته مقلوباً جرب 180deg */
+}
+
+/* تحسين شكل الأسهم عند التمرير بالماوس */
+.carousel-control-prev:hover, 
+.carousel-control-next:hover {
+    background-color: #b30f1e; /* درجة أغمق قليلاً عند اللمس */
+    opacity: 1;
+}
+/* --- تعديل حجم الصور لتصبح متناسقة --- */
+.carousel-item img {
+    /* قمنا بتقليل الارتفاع من 500 إلى 350 أو 400 حسب رغبتك */
+    height: 400px; 
+    object-fit: cover; /* تحافظ على أبعاد الصورة دون تمطيط */
+    width: 100%;
+    display: block;
+    /* إضافة لمسة احترافية: زوايا مستديرة للصورة نفسها بداخل المربع */
+    border-radius: 15px; 
+}
+
+/* تصغير السلايدر ليعطي مساحة بيضاء حوله (Padding) */
+.custom-slider {
+    margin: 0 60px; /* زيادة المسافة من اليمين واليسار ليصغر حجم السلايدر */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* تعديل للجوال: لكي لا تصبح الصورة صغيرة جداً */
+@media (max-width: 768px) {
+    .carousel-item img {
+        height: 250px; /* في الجوال يكون الارتفاع أصغر */
+    }
+    .custom-slider {
+        margin: 0 15px; /* تقليل المسافات الجانبية في الجوال */
+    }
+}
+/* --- النصوص داخل المربع --- */
+.card-body-text {
+    padding: 50px 60px;
+}
+
+.main-text {
+    font-size: 1.35rem;
+    line-height: 2.1;
+    color: #34495e;
+    text-align: justify;
+    margin-bottom: 40px;
+}
+
+/* تمييز أسماء المستشفيات */
+.hospital-highlight {
+    font-weight: 800;
+    color: #D81324; /* لون أحمر البلدية */
+    background: rgba(216, 19, 36, 0.05);
+    padding: 0 5px;
+    border-radius: 4px;
+}
+
+/* --- الإحصائيات (Stats) --- */
+.stats-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 2px solid #f8f9fa;
+    margin-top: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item .value {
+    display: block;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #1e272e;
+}
+
+.stat-item .label {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+/* --- التوافق مع الجوال --- */
+@media (max-width: 768px) {
+    .header-title { font-size: 2rem; }
+    .custom-slider { margin: 0 15px; }
+    .carousel-item img { height: 300px; }
+    .card-body-text { padding: 30px 20px; }
+    .main-text { font-size: 1.1rem; }
+    .stats-footer { flex-direction: column; gap: 20px; }
+    
+    .carousel-control-prev, 
+    .carousel-control-next {
+        width: 40px;
+        height: 40px;
+        margin: 0 5px;
+    }
+}

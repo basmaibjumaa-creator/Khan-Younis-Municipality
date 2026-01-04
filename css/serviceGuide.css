@@ -1,0 +1,120 @@
+body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-light);
+      margin: 0;
+      padding: 0;
+    }
+    .allcontent{margin-top: 8rem;}
+    /* جعل الحاوية متجاوبة */
+    .container {
+      width: 95%;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 10px;
+    }
+
+    header {
+      color: var(--text-main);
+      text-align: center;
+      font-size: clamp(1.5rem, 5vw, 2.5rem); /* حجم خط مرن */
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .section {
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      background-color: var(--light);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      background-color: var(--bg-light);
+      transition: var(--transition);
+      font-size: clamp(0.9rem, 3vw, 1.4rem);
+    }
+
+    .section-header:hover {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    /* تنسيق الجدول ليكون متجاوباً */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto; /* يسمح بالتمرير الأفقي على الشاشات الصغيرة */
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 600px; /* لضمان عدم انضغاط البيانات جداً */
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .section-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .section.open .section-content {
+      max-height: 2000px; /* سعة كبيرة للمحتوى */
+      padding: 1rem;
+    }
+
+    /* أزرار الترقيم المتجاوبة */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      margin: 30px 0;
+      flex-wrap: wrap; /* ينزل لسطر جديد في الشاشات الصغيرة جداً */
+    }
+
+    .page-btn {
+      margin-left: 5px;
+      padding: 8px 15px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Media Queries لشاشات الموبايل */
+    @media (max-width: 600px) {
+      .section-header { padding: 0.8rem; }
+      th, td { padding: 8px; font-size: 0.85rem; }
+      .page-btn { padding: 6px 10px; font-size: 0.8rem; }
+    }

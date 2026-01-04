@@ -1,0 +1,138 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-light);
+    margin: 0; 
+    /* padding: 40px 20px; */
+    color: var(--text-main);
+}
+
+.container { 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    margin-top: 8rem;
+}
+
+.header {
+    border-bottom: 4px solid var(--accent);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 { 
+    /* font-weight: 900;  */
+    font-size: 1.5rem; 
+    margin: 0; 
+    color: var(--primary); 
+}
+
+/* قائمة التقارير */
+.reports-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+.report-card {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 25px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    animation: slideUp 0.5s ease forwards;
+}
+
+.report-card:hover {
+    transform: translateX(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-color: var(--accent);
+}
+
+.report-icon {
+    width: 50px; height: 50px;
+    background: var(--bg-light);
+    color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; font-size: 1.4rem;
+}
+
+.report-info h3 { 
+    margin: 0 0 5px 0; 
+    font-size: 1.1rem; 
+    font-weight: 700; 
+    color: var(--primary);
+}
+
+.report-date { 
+    font-size: 0.85rem; 
+    color: var(--dark); 
+    display: flex; 
+    align-items: center; 
+    gap: 5px; 
+}
+
+.download-btn {
+    background: var(--primary);
+    color: var(--light);
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+
+.download-btn:hover { 
+    background: var(--accent); 
+    color: var(--light);
+    transform: translateY(-2px); 
+}
+
+/* التنقل */
+.pagination {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.page-link {
+    width: 45px; height: 45px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.page-link.active {
+    background: var(--accent);
+    color: var(--light);
+    border-color: var(--accent);
+}
+
+.next-btn {
+    width: auto;
+    padding: 0 20px;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .report-card { 
+        grid-template-columns: 1fr; 
+        text-align: center; 
+        justify-items: center; 
+        gap: 15px;
+    }
+}

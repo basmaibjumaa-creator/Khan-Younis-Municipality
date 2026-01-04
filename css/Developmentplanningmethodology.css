@@ -1,0 +1,222 @@
+.main-wrapper {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-top: 8rem;
+        }
+
+        /* --- الجانب الأيمن: الأكورديون (Sidebar) --- */
+        .sidebar-container {
+            width: 350px;
+            flex-shrink: 0;
+            background: var(--light);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 20px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--bg-light);
+            color: var(--b);
+            box-shadow: none;
+        }
+
+        .accordion-button {
+            font-weight: 700;
+            color: var(--primary);
+            padding: 15px;
+        }
+        .side-accourd{
+            display: block;
+            color: var(--text-main);
+            padding: 4px;
+        }
+        .fa-sitemap{
+            padding-left: 5px;
+            color:var(--accent);
+        }
+        .accordion-button::after {
+        width: 1rem; 
+        height: 1rem;
+        background-size: 1rem; 
+        margin-right: auto; 
+        margin-left: 0;
+       }
+
+.btn-outline-secondary {
+    color: #7f8c8d !important;
+    border: 1px solid #f1f2f6 !important;
+    background-color: #f8f9fa !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 8px 15px;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #e2e6ea !important; 
+    border-color: #ced4da !important;
+    color: #2d3436 !important; 
+    transform: translateY(-2px);
+}    
+  .sidebar-external-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+.sidebar-external-link i {
+    margin-left: 10px;
+    color: var(--primary-blue);
+}
+.sidebar-external-link:hover {
+    background: #e9ecef;
+    color: var(--accent);
+}  
+/* Section headers */
+h2 {
+  font-size: 2rem;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 24px;
+}
+h4{
+  color: var(--text-main);
+  text-align: center;
+}
+
+/* Intro section */
+.intro {
+  max-width: 900px;
+  margin: auto;
+  background: var(--light);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  margin-bottom: 40px;
+  animation: fadeInUp 0.8s ease forwards;
+}
+.intro p {
+  font-size: 1.1rem;
+  color: var(--dark);
+}
+
+/* Grid layout for principles */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 260px); /* 3 في الصف الأول */
+  gap: 24px;
+  justify-content: center; /* يخليهم في النص */
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Flip card container */
+.flip-card {
+  background: transparent;
+  perspective: 1000px;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  transition: var(--transition);
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card:active .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Front & back faces */
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  transition: var(--transition);
+}
+
+/* Front face */
+.flip-card-front {
+  background: var(--light);
+  color: var(--primary);
+}
+.flip-card-front .icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+/* Back face */
+.flip-card-back {
+  background: var(--accent);
+  color: var(--light);
+  transform: rotateY(180deg);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Guide section */
+.guide {
+  max-width: 900px;
+  margin: 60px auto 0;
+  text-align: center;
+  background: var(--light);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+.guide p {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+.download {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--accent), #a50f1a);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 6px 14px rgba(216,19,36,0.3);
+  transition: background 0.3s ease;
+}
+.download:hover {
+  background: linear-gradient(90deg, #a50f1a, var(--accent));
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive: لما الشاشة تصغر */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}

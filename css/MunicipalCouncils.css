@@ -1,0 +1,99 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+}
+
+.main-wrapper {
+    margin-top: 8rem !important;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--light);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+}
+
+.page-title {
+    font-size: 1.8rem;
+    color: var(--primary);
+    border-right: 6px solid var(--accent);
+    padding-right: 15px;
+    margin-bottom: 20px;
+    font-weight: 900;
+}
+
+.council-intro {
+    background: #fdfdfd;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* --- الجدول --- */
+.table-container {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--primary); color: var(--light); padding: 12px 15px; text-align: right; font-size: 0.95rem; }
+td { padding: 10px 15px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; transition: 0.3s; }
+
+tbody tr:hover { background-color: #f1f2f6; }
+tbody tr:hover td { color: var(--accent); font-weight: 600; }
+
+.member-flex { display: flex; align-items: center; gap: 12px; }
+.member-img {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bg-light); border: 1px solid var(--border-color);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.badge-president { background: var(--accent); color: white; padding: 3px 8px; border-radius: 5px; font-size: 0.8rem; }
+
+/* --- الأكورديون (Accordion) --- */
+.accordion-item { border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 15px; overflow: hidden; }
+.accordion-header {
+    background: var(--bg-light); padding: 15px 20px; display: flex;
+    justify-content: space-between; align-items: center; cursor: pointer; transition: 0.3s;
+}
+.accordion-header h3 { margin: 0; font-size: 1.05rem; color: var(--primary); }
+.accordion-content { max-height: 0; overflow: hidden; transition: 0.4s ease-out; background: var(--light); }
+
+.accordion-item.active .accordion-content { max-height: 1500px; border-top: 1px solid var(--border-color); padding-bottom: 15px; }
+.accordion-item.active .accordion-header { background: var(--primary); color: white; }
+.accordion-item.active .accordion-header h3 { color: white; }
+
+.history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; padding: 20px; }
+.history-member {color: var(--text-main); padding: 8px; border-bottom: 1px dashed var(--border-color); font-size: 0.9rem; }
+.history-member span { color: var(--accent); font-weight: bold; font-size: 0.8rem; margin-right: 5px; }
+
+/* --- Pagination & Tabs --- */
+.tab-contents { display: none; animation: fadeIn 0.4s ease;}
+.tab-contents.active { display: block; }
+
+.pagination-wrapper {
+    display: flex; justify-content: center; gap: 10px; margin-top: 30px;
+    padding-top: 20px; border-top: 2px solid var(--bg-light);
+}
+.page-btn {
+    width: 45px; height: 45px; border: 2px solid var(--primary);
+    background: white; color: var(--primary); border-radius: 8px;
+    font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+.page-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* الصور */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px; }
+.gallery-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--card-shadow); background: var(--primary); }
+.img-placeholder { height: 180px; background: #eee; overflow: hidden; }
+.img-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-desc {color: var(--light); padding: 12px; text-align: center; font-weight: 700; font-size: 0.9rem; }

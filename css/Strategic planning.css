@@ -1,0 +1,127 @@
+
+        body { font-family: 'Cairo', sans-serif; background: var(--bg-light); margin: 0 }
+       .main-wrapper {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-top: 8rem;
+        }
+
+        /* --- الجانب الأيمن: الأكورديون (Sidebar) --- */
+        .sidebar-container {
+            width: 350px;
+            flex-shrink: 0;
+            background: var(--light);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 20px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--bg-light);
+            color: var(--b);
+            box-shadow: none;
+        }
+
+        .accordion-button {
+            font-weight: 700;
+            color: var(--primary);
+            padding: 15px;
+        }
+        .side-accourd{
+            display: block;
+            color: var(--text-main);
+            padding: 4px;
+        }
+        .fa-sitemap{
+            padding-left: 5px;
+            color:var(--accent);
+        }
+          .sidebar-external-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+.sidebar-external-link i {
+    margin-left: 10px;
+    color: var(--primary-blue);
+}
+.sidebar-external-link:hover {
+    background: #e9ecef;
+    color: var(--accent);
+}
+
+
+        /* منطقة المخطط */
+        .content-area { background: var(--light); border-radius: 20px; padding: 40px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        
+        .diagram-container { position: relative; height: 750px; width: 100%; display: flex; justify-content: center; align-items: center; }
+        
+        .center-hub { position: absolute; width: 180px; height: 180px; background: white; border: 10px solid var(--primary); border-radius: 50%; z-index: 5; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 0 30px rgba(0,0,0,0.1); }
+        
+        .step-item { position: absolute; cursor: pointer; display: flex; flex-direction: column; align-items: center; width: 180px; text-align: center; transition: var(--transition); z-index: 10; }
+        .step-item:hover { transform: scale(1.1); }
+        .step-item.active .step-num { background: var(--accent); box-shadow: 0 0 20px rgba(216, 19, 36, 0.4); }
+
+        .step-num { width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 1.3rem; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 8px; transition: 0.3s; }
+        .step-txt { font-size: 0.85rem; font-weight: 800; color: var(--dark); line-height: 1.4; transition: 0.3s; }
+        .accordion-button::after {
+        width: 1rem;  /* حجم السهم */
+         height: 1rem;
+        background-size: 1rem; /* حجم صورة السهم بالداخل */
+         margin-right: auto; /* لضمان بقائه في الجهة اليسرى في RTL */
+         margin-left: 0;
+       }
+       /* تخصيص الزر ليكون بلون رمادي خفيف وحدود ناعمة */
+.btn-outline-secondary {
+    color: #7f8c8d !important; /* لون النص رمادي هادئ */
+    border: 1px solid #f1f2f6 !important; /* حدود خفيفة جداً تكاد لا تُرى */
+    background-color: #f8f9fa !important; /* خلفية رمادية فاتحة جداً */
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px; /* زوايا ناعمة */
+    padding: 8px 15px;
+}
+
+/* شكل الزر عند تمرير الماوس (Hover) */
+.btn-outline-secondary:hover {
+    background-color: #e2e6ea !important; /* رمادي أغمق قليلاً عند الحرك */
+    border-color: #ced4da !important;
+    color: #2d3436 !important; /* تغميق النص قليلاً */
+    transform: translateY(-2px); /* حركة رفع بسيطة */
+}
+        /* صندوق الرسالة النصية (أسفل المخطط) */
+        .message-box {
+            margin-top: 40px;
+            background: var(--primary);
+            color: white;
+            padding: 25px 35px;
+            border-radius: 15px;
+            border-right: 10px solid var(--accent);
+            min-height: 120px;
+            animation: slideUp 0.5s ease;
+            position: relative;
+            display: none; /* يظهر عند النقر */
+        }
+        h3{
+            color:var(--primary); margin-bottom:10px; border-right: 5px solid var(--accent); padding-right: 15px;
+        }
+        h6{
+            font-weight:bold; color:var(--accent); margin-top:5px; text-align: center; line-height: 1.6;
+        }
+        .message-box h3 { margin: 0 0 10px 0; color: var(--accent); font-size: 1.3rem; }
+        .message-box p { margin: 0; font-size: 1.1rem; line-height: 1.7; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 1000px) { .main-layout { grid-template-columns: 1fr; } .diagram-container { display: none; } }

@@ -1,0 +1,126 @@
+
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.7; }
+
+        /* Header & Hero */
+        header {
+            background: var(--primary);
+            color: var(--light);
+            padding: 1.5rem 5%;
+            border-bottom: 5px solid var(--accent);
+            text-align: center;
+        }
+
+        .hero-finance {
+            background: linear-gradient(rgba(30, 39, 46, 0.8), rgba(30, 39, 46, 0.8)), 
+                        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: -40px auto 50px;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 35px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        h3.section-title {
+            color: var(--light);
+            border-right: 6px solid var(--accent);
+            padding-right: 15px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        h3{
+            color: var(--light);
+            font-size: 2.5rem; font-weight: 900; 
+        }
+
+        /* Scrollable Tasks List */
+        .scroll-container {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-left: 10px;
+            margin-top: 15px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--bg-light);
+        }
+
+        .scroll-container::-webkit-scrollbar { width: 6px; }
+        .scroll-container::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        .task-list { list-style: none; }
+        .task-list li {
+            background: var(--bg-light);
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            gap: 15px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .task-list li:hover {
+            transform: scale(1.01);
+            border-color: var(--accent);
+            background: var(--light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .task-list li i { color: var(--accent); font-size: 1.1rem; margin-top: 5px; }
+
+        /* Sidebar */
+        .sidebar-box {
+            background: var(--primary);
+            color: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .emergency-btn {
+            background: var(--accent);
+            color: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            display: block;
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+
+        .emergency-btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .dept-info {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .dept-info h4 { color: var(--accent); margin-bottom: 15px; }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; margin-top: 20px; }
+        }

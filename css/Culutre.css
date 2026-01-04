@@ -1,0 +1,149 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-light);
+    margin: 0;
+    /* padding: 40px 20px; */
+    color: var(--text-main);
+}
+
+.route-container {
+    max-width: 1000px;
+    margin: auto;
+    background: var(--light);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    border-top: 6px solid var(--accent);
+    margin-top: 8rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+header h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    animation: titleAnimation 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleAnimation {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-5px); }
+}
+
+.meta-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+section.content-section {
+    margin-bottom: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid transparent;
+    background: var(--light);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: var(--transition), background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+section.content-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section.content-section:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+section.content-section.active {
+    background: var(--accent);
+    color: var(--light);
+    border-color: var(--accent);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+section h4 {
+    margin-bottom: 12px;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+section:hover h4 {
+    color: var(--accent);
+}
+
+section p {
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: justify;
+    color: var(--text-main);
+}
+
+.gallery-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 50px 0 25px;
+    color: var(--primary);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.15) rotate(-2deg);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+    font-size: 24px;
+    color: white;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .route-container { padding: 25px; }
+    header h2 { font-size: 30px; }
+}

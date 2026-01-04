@@ -1,0 +1,144 @@
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--gray);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .allcontent{margin-top: 8rem;}
+
+        /* --- مشهد الجرافة (اللودر) عند البداية --- */
+        .loader-scene {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 0.5s forwards 2.5s;
+        }
+
+        .bulldozer {
+            position: absolute;
+            right: -200px; /* تبدأ من خارج الشاشة يمين */
+            font-size: 80px;
+            animation: driveAndStop 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .dust {
+            position: absolute;
+            bottom: 45%;
+            right: 0;
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            transform: scaleX(0);
+            transform-origin: right;
+            animation: dustCloud 2s forwards;
+        }
+
+        @keyframes driveAndStop {
+            0% { right: -200px; transform: rotate(0deg); }
+            50% { right: 50%; transform: rotate(-5deg); }
+            80% { right: 85%; transform: rotate(0deg); }
+            100% { right: 90%; top: 20px; font-size: 40px; } /* تستقر كأيقونة في الزاوية */
+        }
+
+        @keyframes dustCloud {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1.5); opacity: 0; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* --- تنسيق المحتوى الرئيسي --- */
+        .container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            background: var(--light);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px var(--light);
+            border-top: 15px solid var(--accent);
+            position: relative;
+        }
+
+        /* حركة الشاكوش عند ظهور العنوان */
+        .hammer-icon {
+            display: inline-block;
+            animation: hammerHit 1s infinite;
+        }
+
+        @keyframes hammerHit {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-45deg); }
+        }
+
+        .header h2 {
+            color: var(--primary);
+            /* font-size: 38px; */
+            font-weight: 900;
+            text-align: center;
+            /* border-bottom: 4px dashed var(--accent); */
+            /* padding-bottom: 20px; */
+        }
+        .sub-title{
+            text-align: center;
+        }
+
+        section {
+            background: var(--light);
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            border-right: 8px solid var(--accent);
+            transition: 0.3s;
+        }
+
+        section:hover {
+            border-right-color: var(--accent);
+            transform: translateX(-10px);
+            background: #eeeeee;
+        }
+
+        h4 {
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+     
+/* --- الجاليري الرياضي --- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+.gallery-item {
+    border-radius: 15px;
+    overflow: hidden;
+    height: 220px;
+    border: 4px solid var(--light);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: var(--transition);
+}
+.gallery-item:hover {
+    transform: scale(1.03) rotate(2deg);
+    border-color: var(--accent);
+}
+.gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+
+        .road-line {
+            height: 10px;
+            background: repeating-linear-gradient(90deg, var(--accent), var(--accent) 20px, transparent 20px, transparent 40px);
+            width: 100%;
+            margin: 40px 0;
+        }

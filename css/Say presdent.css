@@ -1,0 +1,152 @@
+ /* الجزء العلوي - ترويسة الصفحة */
+       body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+       .page-header {
+            background: var(--light);
+            border-bottom: 3px solid var(--accent);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            /* margin-top: 3rem; */
+            padding: 0 15px;
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        /* تخطيط الصفحة (Main Layout) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            background: var(--light);
+            padding: 40px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* الجانب الأيمن - الصورة والمعلومات */
+        .sidebar {
+            text-align: center;
+            border-left: 1px solid var(--bg-light);
+            padding-left: 40px;
+        }
+
+        .official-img-frame {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            background: var(--light);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .official-img-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .official-name {
+            font-family: 'cairo';
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .official-title {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+
+        /* الجانب الأيسر - النص */
+        .main-article h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .main-article h2::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .quran-text {
+            font-family: 'cairo', serif; /* لجمالية النص القرآني */
+            font-size: 1.4rem;
+            background: var(--bg-light);
+            padding: 20px;
+            border-right: 4px solid var(--accent);
+            margin-bottom: 30px;
+            color: #444;
+        }
+
+        .article-p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+
+        /* التذييل الرسمي */
+        .closing {
+            margin-top: 40px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* أزرار تفاعلية رسمية */
+        .action-bars {
+            /* margin-top: 30px; */
+            padding-top: 20px;
+            /* border-top: 1px solid #eee; */
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-official {
+            background: #eee;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-official:hover {
+            background: var(--accent);
+            color: var(--light);
+        }
+
+        /* الاستجابة للجوال */
+        @media (max-width: 850px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .sidebar { border-left: none; padding-left: 0; border-bottom: 1px solid #eee; padding-bottom: 30px; }
+        }

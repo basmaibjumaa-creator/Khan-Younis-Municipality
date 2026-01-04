@@ -1,0 +1,209 @@
+
+/* ===== ANIMATION ===== */
+body{background:var(--light);color:#1f2933;}
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .7s ease;
+}
+.reveal.show{
+  opacity:1;
+  transform:none;
+}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+
+.icon{color:var(--accent);margin-left:8px;}
+
+/* ===== LAYOUT ===== */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:40px 20px;
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:30px;
+  margin-top: 8rem;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  background:var(--light);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,.08);
+  position:sticky;
+  /* top:90px; */
+  height:fit-content
+}
+
+.profile-img{
+  width:100%;
+  height:320px;
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  transition: transform .3s ease;
+}
+.profile-img:hover{
+  transform: scale(1.03);
+}
+.profile-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.name{
+  text-align:center;
+  font-size:22px;
+  font-weight:800;
+  margin-top:15px;
+  color:var(--navy);
+}
+.title{
+  text-align:center;
+  color:#777;
+  margin-bottom:20px;
+}
+
+/* INFO ICONS */
+.icon-strip{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  width:100%;
+}
+.icon-item{
+  background:var(--bg-light);
+  padding:12px 15px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:14px;
+  cursor:pointer;
+  transition: all .4s ease;
+}
+.icon-item:hover{
+  background:var(--accent);
+  color:var(--light);
+  transform:translateX(-8px) scale(1.05);
+}
+.icon-item:hover i{
+  color:var(--light);
+  transform:scale(1.2);
+}
+
+/* SOCIAL */
+.social{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:25px;
+}
+.social a{
+  text-decoration: none;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--light);
+  font-size:18px;
+  transition:.35s;
+}
+.social a.fb{background:var(--light); color: var(--accent); border: 1px solid var(--bg-light);}
+.social a.fb:hover{background:var(--accent); color: var(--light);}
+.social a.tw{background:var(--light); color: var(--accent); border: 1px solid var(--bg-light);}
+.social a.tw:hover{background:var(--accent); color: var(--light);}
+.social a.yt{background:var(--light); color: var(--accent); border: 1px solid var(--bg-light);}
+.social a.yt:hover{background:var(--accent); color: var(--light);}
+.social a:hover{
+  transform:translateY(-6px) scale(1.1);
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+/* BIO BOX */
+#bioBox{
+  margin-top:20px;
+  font-size:14px;
+  line-height:1.6;
+  display:none;
+  text-align:right;
+}
+
+/* ===== CONTENT ===== */
+main{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+section{
+  background:var(--light);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+  overflow:hidden;
+}
+h2{
+  font-family: 'cairo';
+  color:var(--primary);
+  margin-bottom:15px;
+  font-size:20px;
+}
+p{line-height:1.8;font-size:14px;}
+
+/* ===== CARDS ===== */
+.timeline-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--light);
+  border-radius:15px;
+  padding:15px 20px;
+  margin-bottom:12px;
+  box-shadow:0 10px 30px rgba(203, 202, 202, 0.272);
+  transition:all .3s ease;
+  cursor:default;
+}
+.timeline-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+.timeline-card span{
+  font-weight:700;
+  color:var(--text-main);
+  font-size:16px;
+  margin-bottom:6px;
+}
+.timeline-card p{
+  color:var(--navy);
+  font-size:14px;
+  margin:0;
+  line-height:1.6;
+}
+.timeline-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  max-height:400px;
+  overflow-y:auto;
+  padding-right:5px;
+}
+.timeline-container::-webkit-scrollbar{
+  width:6px;
+}
+.timeline-container::-webkit-scrollbar-thumb{
+  background:var(--accent);
+  border-radius:3px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .container{grid-template-columns:1fr}
+  .sidebar{width:100%; margin-bottom:20px;}
+}

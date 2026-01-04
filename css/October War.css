@@ -1,0 +1,196 @@
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        /* تكبير كروت القطاعات */
+        .sector-btn {
+            background: var(--light);
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 10px; /* زيادة التبطين */
+            border-radius: 20px;
+        }
+
+        .sector-btn i { font-size: 2rem; margin-bottom: 12px; } /* تكبير الأيقونة */
+        .sector-btn span { font-size: 1rem; font-weight: 900; } /* تكبير الخط */
+
+        .sector-btn:hover {
+            background-color: var(--accent);
+            color: var(--light);
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .sector-btn.active {
+            background: var(--primary);
+            color: white;
+            /* border-color: var(--accent); */
+        }
+
+        /* ستايل السلايدر */
+        .custom-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 10px 0;
+            scrollbar-width: none;
+        }
+        .custom-slider::-webkit-scrollbar { display: none; }
+.slide-img {
+    min-width: 450px; /* عرض الصورة */
+    height: 300px;    /* طول الصورة */
+    border-radius: 20px;
+    object-fit: cover; /* لكي لا يتم تمطيط الصورة بشكل بشع */
+    flex-shrink: 0;
+}
+/* لمسة جمالية للصور عند التمرير عليها */
+.slide-img {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.slide-img:hover {
+    transform: scale(1.02); /* تكبير بسيط جداً */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+        /* أزرار روابط التدخلات داخل الصندوق الداكن */
+        .interv-link {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .interv-link:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.05);
+        }
+        /* الحاوية الرئيسية */
+.damage-monitor-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+    direction: rtl;
+    margin-top: 8rem;
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: #1e272e;
+    margin-bottom: 15px;
+}
+
+.header-line {
+    width: 100px;
+    height: 8px;
+    background: #D81324;
+    margin: 0 auto 50px;
+    border-radius: 50px;
+}
+.fa-camera-retro{
+    color: var(--accent);
+}
+h3{
+    font-size: 1.5rem !important;
+    color: var(--text-main);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* الشبكة التساعية */
+.sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr); 
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+/* لوحة العرض */
+.main-display-panel {
+    background: white;
+    border-radius: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f1f1f1;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+/* السلايدر */
+.slider-section { padding: 30px; background: #fafafa; }
+.slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.custom-slider { display: flex; overflow-x: auto; gap: 20px; scroll-behavior: smooth; scrollbar-width: none; }
+.custom-slider::-webkit-scrollbar { display: none; }
+.slide-img { min-width: 450px; height: 300px; border-radius: 25px; object-fit: cover; }
+
+/* الإحصائيات */
+.stats-row {
+    display: flex;
+    padding: 50px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+    gap: 40px;
+}
+
+.desc-side { flex: 2; }
+.desc-side h2 { color: var(--text-main); margin-bottom: 15px; }
+.desc-side p { font-size: 1rem; color: #636e72; border-right: 6px solid var(--accent); padding-right: 20px; }
+h4{color: var(--light);}
+.numbers-side { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 30px; }
+.stat-num { font-size: 1.8rem; font-weight: 900; display: block; }
+.red-text { color: #D81324; }
+.dark-text { color: #1e272e; }
+.v-line { width: 2px; height: 60px; background: #eee; }
+
+/* صندوق التدخلات (ماذا فعلنا) */
+.intervention-card {
+    margin: 40px;
+    padding: 40px;
+    background: #1e272e;
+    border-radius: 35px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; z-index: 2; position: relative; }
+.mini-badge { background: var(--accent); padding: 4px 16px; border-radius: 50px;  font-weight: bold; text-transform: uppercase; }
+.btn-interv { 
+    padding: 10px 18px; border-radius: 12px; background: rgba(255,255,255,0.08); 
+    color: white; text-decoration: none; font-size: 0.9rem; transition: 0.3s;
+}
+.links-areas{ margin-top: 1.5rem;}
+.btn-interv:hover { background: var(--accent); transform: scale(1.05); color: var(--light); }
+.btn-intervs{   padding: 10px 18px; border-radius: 12px; background: var(--text-main); 
+    color: white; text-decoration: none; font-size: 0.9rem; transition: 0.3s; margin-top: 1rem; }
+    .btn-intervs:hover { background: var(--accent); transform: scale(1.05); color: var(--light); }
+
+.interv-text { font-size: 1.25rem; color: #dfe6e9; line-height: 1.8; z-index: 2; position: relative; max-width: 80%; }
+
+/* أيقونة الصيانة في الخلفية */
+.bg-maintenance-icon {
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    font-size: 250px;
+    color: rgba(255,255,255,0.03);
+    transform: rotate(15deg);
+    pointer-events: none;
+}

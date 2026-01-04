@@ -1,0 +1,185 @@
+
+        .main-wrapper {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-top: 8rem;
+        }
+
+        /* --- الجانب الأيمن: الأكورديون (Sidebar) --- */
+        .sidebar-container {
+            width: 350px;
+            flex-shrink: 0;
+            background: var(--light);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 20px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--bg-light);
+            color: var(--b);
+            box-shadow: none;
+        }
+
+        .accordion-button {
+            font-weight: 700;
+            color: var(--primary);
+            padding: 15px;
+        }
+        .side-accourd{
+            display: block;
+            color: var(--text-main);
+            padding: 4px;
+        }
+        .fa-sitemap{
+            padding-left: 5px;
+            color:var(--accent);
+        }
+        .accordion-button::after {
+        width: 1rem; 
+        height: 1rem;
+        background-size: 1rem; 
+        margin-right: auto; 
+        margin-left: 0;
+       }
+
+.btn-outline-secondary {
+    color: #7f8c8d !important; 
+    border: 1px solid #f1f2f6 !important; 
+    background-color: #f8f9fa !important; 
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px; 
+    padding: 8px 15px;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #e2e6ea !important; 
+    border-color: #ced4da !important;
+    color: #2d3436 !important; 
+    transform: translateY(-2px); 
+}    
+  .sidebar-external-link {
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+.sidebar-external-link i {
+    margin-left: 10px;
+    color: var(--primary);
+}
+.sidebar-external-link:hover {
+    background: #e9ecef;
+    color: var(--accent);
+    padding: 10px;
+}     
+        /* Finish Sidebar */
+
+        .download-container {
+        direction: rtl;
+        font-family: 'Cairo', sans-serif;
+        width: 100%; /* ليمتد على كامل عرض الصفحة */
+        max-width: 1100px;
+        /* margin: 20px auto; */
+    }
+
+    .premium-row {
+        background: #ffffff;
+        border: 1px solid #e1e8ed;
+        padding: 12px; /* مساحة داخلية ضخمة لتعطي فخامة */
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-bottom: 15px; /* تباعد واضح بين الملفات */
+        border-radius: 15px; /* حواف دائرية عصرية */
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .premium-row:hover {
+        border-color: #D81324; /* يتغير للون أحمر البلدية عند التمرير */
+        transform: scale(1.01); /* حركة تكبير بسيطة جداً */
+        box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+
+    .file-content { display: flex; align-items: center; gap: 30px; }
+
+    /* صندوق الأيقونة الكبير */
+    .icon-box-lg {
+        width: 50px;
+        height: 50px;
+        background: #fff5f5;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border: 1px solid #ffdada;
+    }
+
+    .icon-box-lg i { color: #D81324; font-size: 2.2rem; }
+
+    /* علامة الزائد (+) المميزة */
+    .icon-box-lg::after {
+        content: '+';
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        background: #D81324;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        border: 3px solid white;
+    }
+
+    .text-box h6 {
+        margin: 0;
+        /* font-size: 1.25rem;  */
+        color: #1e272e;
+        /* font-weight: 900; */
+    }
+
+    .text-box span {
+        font-size: 1rem;
+        color: #8395a7;
+        display: block;
+        margin-top: 6px;
+    }
+
+    /* زر DOWNLOAD الضخم */
+    .btn-premium-dl {
+        background: #ffffff;
+        border: 2px solid #e1e8ed;
+        color: #2d3436;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-premium-dl:hover {
+        background: #1e272e;
+        color: white;
+        border-color: #1e272e;
+    }

@@ -1,0 +1,127 @@
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(30, 39, 46, 0.88), rgba(30, 39, 46, 0.88)), 
+                        url('../img/mun.jpg') no-repeat center center/cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* padding: 60px 20px; */
+            box-sizing: border-box;
+        }
+
+        .header-text {
+            margin-top: 9rem;
+            text-align: right;
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 50px;
+            color: var(--light);
+        }
+
+        .header-text h1 { color: var(--light); margin: 0; border-right: 5px solid var(--accent); padding-right: 20px; }
+        .header-text p { color: var(--accent); font-weight: 600; font-size: 1.2rem; margin-top: 10px; padding-right: 25px; }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            width: 100%;
+            max-width: 1100px;
+            gap: 0;
+        }
+
+        .card {
+            position: relative;
+            height: 550px; 
+            border: 1px solid  rgba(255, 255, 255, 0.15);;
+            overflow: hidden;
+            padding: 50px 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .card-number {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+        }
+
+        .card-icon {
+            font-size: 3.8rem;
+            color: var(--light);
+            margin-bottom: 35px;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .red-line {
+            width: 45px;
+            height: 4px;
+            background-color: var(--accent);
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            color: var(--light);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0;
+            transition: var(--transition);
+            line-height: 1.3;
+        }
+
+        .card-content {
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateY(50px); /* يبدأ من مسافة أبعد تحت */
+            transition: var(--transition);
+        }
+
+        /* تأثير الهافر */
+        .card:hover {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .card:hover .card-icon {
+            transform: translateY(-10px) scale(0.7); /* تصغير الأيقونة لفتح مساحة */
+            color: var(--accent);
+        }
+
+        .card:hover .card-title {
+            transform: translateY(-15px); /* رفع العنوان قليلاً */
+        }
+
+        .card:hover .card-content {
+            opacity: 1;
+            transform: translateY(-20px); /* رفع النص للأعلى ليظهر بوضوح */
+        }
+
+        .card:hover .card-number {
+            color: rgba(216, 19, 36, 0.08);
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 992px) {
+            .cards-container { grid-template-columns: 1fr; }
+            .card { height: auto; min-height: 450px; border-bottom: none; }
+        }

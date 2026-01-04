@@ -1,0 +1,112 @@
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            padding-top: 50px;
+        }
+        .container{max-width: 70%; margin-top: 8rem;}
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-weight: 900;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 20%; right: 20%;
+            height: 4px; background: var(--accent);
+            border-radius: 10px;
+        }
+
+        .accordion {
+            --bs-accordion-bg: var(--light);
+            --bs-accordion-border-color: var(--border-color);
+            --bs-accordion-border-radius: 20px;
+            --bs-accordion-inner-border-radius: 20px;
+            --bs-accordion-btn-focus-box-shadow: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: none;
+        }
+
+        .accordion-item {
+            border: none;
+            border-bottom: 1px solid var(--border-color) !important;
+        }
+
+        .accordion-item:last-child { border-bottom: none !important; }
+
+        .accordion-button {
+            padding: 22px 25px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--bg-light);
+            color: var(--accent);
+            box-shadow: none;
+        }
+
+        /* أيقونات العناوين */
+        .header-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--bg-light);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-left: 15px;
+            transition: var(--transition);
+        }
+
+        .accordion-button:not(.collapsed) .header-icon {
+            background: var(--accent);
+            color: var(--light);
+        }
+
+        /* روابط الملفات داخل الأكورديون */
+        .document-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: var(--light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .document-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .document-link i.fa-file-pdf { color: var(--accent); margin-left: 8px; }
+
+        /* تغيير اتجاه سهم بوتستراب للـ RTL */
+        .accordion-button::after {
+            margin-right: auto;
+            margin-left: 0;
+        }

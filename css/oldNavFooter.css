@@ -1,0 +1,290 @@
+html {
+            --text-main: #2d3436;
+            --bg-light: #f8fafc;
+            --border-color: #dee2e6;
+            --primary: #1e272e;
+            --accent: #D81324;
+            --dark: #3f3f3f;
+            --light: #ffffff;
+           --transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+* { box-sizing: border-box; margin:0; padding:0; }
+h1, h2,h3,h4,h5,h6{
+    font-family: 'cairo';
+}
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #f0f4f8;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+/* NAVBAR */
+nav {
+    /* position: fixed; */
+    /* top: 0; */
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    /* margin-bottom: 3rem; */
+}
+
+.logo { font-weight: 900; font-size: 1.5rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.img-logo { width: 30%; }
+.nav-links a i.fas.fa-chevron-down {
+    font-size: 0.6rem; /* حجم أصغر */
+}
+.text-nav:hover{
+    color: var(--accent) !important;
+    background-color: #e1e1e17d;
+    padding: 2.2rem 5px;
+    border-bottom: 1px solid var(--accent);
+
+}
+.nav-links { display: flex; gap: 25px; list-style: none; align-items: center; transition: var(--transition); }
+.nav-links li { position: relative; }
+.nav-links a { text-decoration: none; color: var(--dark); display: flex; align-items: center; gap: 5px; transition: var(--transition); }
+.nav-links a:hover { color: var(--primary); }
+
+.dropdown { position: absolute; top: 100%; right: 0; background: var(--light); width: 220px; border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); padding: 15px 0; list-style: none; opacity: 0; visibility: hidden; transform: translateY(15px); transition: var(--transition); border: 1px solid rgba(0,0,0,0.05); }
+.nav-links li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown li a { padding: 6px; font-size: 0.95rem; color: #555; display: flex; justify-content: space-between; transition: 0.3s; }
+.dropdown li a:hover { background: #f8faff; color: var(--primary); padding-right: 25px; }
+.dropdown li a i { font-size: 0.8rem; color: var(--accent); }
+/* القوائم الفرعية مخفية افتراضياً */
+.sub-dropdown {
+    position: absolute;
+    top: 0; /* غيرنا لاحقًا */
+    right: 100%; /* ستظهر بجانب العنصر الأب */
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    border-radius: 15px;
+    background: var(--light);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    padding: 10px 0;
+}
+
+/* إظهار القائمة الفرعية عند Hover على العنصر الأب */
+.dropdown li:hover > .sub-dropdown {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* تصحيح موضع sub-dropdown لتظهر أسفل العنصر الأب وليس فوقه */
+.dropdown > li {
+    position: relative; /* مهم */
+}
+
+.sub-dropdown li {
+    position: relative;
+}
+
+/* زر التبرع */
+.btn-call {
+    padding: 0.7rem 1.5rem;
+    background: var(--accent);
+    color: var(--light);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+}
+
+.btn-call i { font-size: 0.8rem; } /* تصغير السهم */
+
+.btn-call:hover { background: var(--primary); color: #fff; }
+
+/* أيقونة هامبرغر */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary);
+}
+nav a.active {
+  color: red;       /* أو var(--main-color) */
+  font-weight: bold;
+}
+
+/* Footer */
+
+       .footer-section {
+        margin-top: 3rem;
+         background: linear-gradient(rgba(0, 0, 0, 0.689), rgba(0, 0, 0, 0.767)), url(../img/mun.jpg) center center no-repeat;
+            background-size: cover;
+            color: #ffffff;
+            padding: 60px 10% 20px 10%;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        /* تنسيق عمود العنوان */
+        .address-info p {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            color: white;
+            border: 1px solid white;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: #D81324;
+            border-color: #D81324;
+        }
+
+        /* تنسيق المواعيد والخدمات */
+        .footer-col p, .footer-col span {
+            font-size: 15px;
+            color: #ddd;
+        }
+
+        .services-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .services-list li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .services-list li::before {
+            content: ">";
+            margin-left: 10px;
+            color: #fff;
+        }
+
+        /* تنسيق الاشتراك البريدي */
+        .newsletter-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .subscribe-box {
+            display: flex;
+            background: white;
+            padding: 5px;
+            max-width: 300px;
+        }
+
+        .subscribe-box input {
+            border: none;
+            padding: 10px;
+            flex-grow: 1;
+            outline: none;
+        }
+
+        .subscribe-box button {
+            background: #D81324;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* التذييل السفلي */
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            font-size: 14px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .footer-bottom .copy-text span {
+            border-bottom: 1px solid white;
+        }
+
+        /* زر الصعود للأعلى */
+        .scroll-top {
+            background: #D81324;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            color: var(--light);
+            text-decoration: none;
+        }
+        .bttn-foot{
+        background: none;
+        border: none;
+        color: var(--light);
+       }
+       .bttn-foot:hover{
+        background: none;
+        border: none;
+        color: var(--accent);
+       }
+       .drop-foot{
+       text-align: start;
+       }
+       .text-light{
+        font-family: 'cairo';
+       }
+
+               /* --- الأزرار العائمة --- */
+        .social-menu-container { position: fixed; bottom: 130px; left: 47px; z-index: 5001; display: flex; justify-content: center; align-items: center; }
+        .social-trigger { width: 55px; height: 55px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: var(--transition-smooth); z-index: 2; }
+        .social-item { position: absolute; width: 45px; height: 45px; background: white; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1); opacity: 0; transform: scale(0); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .social-menu-container:hover .social-trigger { background: var(--accent); transform: rotate(360deg); }
+        .social-menu-container:hover .social-item:nth-child(1) { transform: translate(0, -75px) scale(1); opacity: 1; }
+        .social-menu-container:hover .social-item:nth-child(2) { transform: translate(65px, -45px) scale(1); opacity: 1; }
+        .social-menu-container:hover .social-item:nth-child(3) { transform: translate(75px, 15px) scale(1); opacity: 1; }
+
+        .donate-btn-fixed { position: fixed; bottom: 40px; left: 40px; z-index: 5000; display: flex; align-items: center; gap: 12px; background: var(--accent); color: white; padding: 12px 25px; border-radius: 50px; font-weight: 900; text-decoration: none; box-shadow: 0 15px 35px rgba(239, 68, 68, 0.4); transition: var(--transition-smooth); }
+        .donate-btn-fixed:hover { transform: scale(1.1) translateY(-5px); background: white; color: var(--accent); border: 2px solid var(--accent); }

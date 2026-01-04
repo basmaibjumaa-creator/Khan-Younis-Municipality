@@ -1,0 +1,210 @@
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            margin: 0;
+            /* padding: 40px 0; */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin:  auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            margin-top: 8rem;
+        }
+
+        /* --- القائمة الجانبية --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .glass-cards {
+            background: var(--primary);
+            color: var(--light);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .glass-cards h6 { 
+            line-height: 1.8;
+            font-size: .9rem;
+            color: var(--light); 
+            margin-top: 0; 
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+            margin-bottom: 5px;
+        }
+
+        .menu-link i { color: var(--accent); font-size: 1.1rem; }
+        .menu-link:hover { 
+            background: var(--bg-light); 
+            color: var(--accent);
+            transform: translateX(-5px);
+        }
+
+        /* --- المحتوى الرئيسي --- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-width: 0;
+        }
+
+        .welcome-header {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border-right: 6px solid var(--accent);
+        }
+
+        .welcome-header h3 { color: var(--primary); margin: 0 0 15px 0; }
+        .welcome-header p { color: var(--dark); line-height: 1.8; margin: 0; }
+
+        /* --- سكرول الممولين (أفقي) --- */
+        .partners-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px 5px 25px;
+            scroll-behavior: smooth;
+        }
+
+        /* تنسيق السكرول بار للممولين */
+        .partners-slider::-webkit-scrollbar { height: 5px; }
+        .partners-slider::-webkit-scrollbar-track { background: #eee; border-radius: 10px; }
+        .partners-slider::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        .partner-item {
+            min-width: 200px;
+            background: var(--light);
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+            transition: var(--transition);
+            padding: 15px;
+        }
+
+        .partner-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 20px rgba(216, 19, 36, 0.1);
+        }
+
+        .partner-item img {
+            max-width: 80%;
+            max-height: 60px;
+            object-fit: contain;
+            filter: grayscale(20%);
+            transition: var(--transition);
+        }
+
+        .partner-item:hover img { filter: grayscale(0%); }
+        .partner-item span { margin-top: 15px; font-size: 0.85rem; font-weight: 700; color: var(--dark); text-align: center; }
+
+        ul{
+            list-style: none; padding: 0;
+        }
+        li{
+            margin-bottom: 12px;
+        }
+        ul li a{
+            color: var(--light);
+
+        }
+        .fa-check-circle{
+            color: var(--accent);
+        }
+        /* --- سكرول الجدول (عمودي) --- */
+        .data-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .data-card h2 { color: var(--primary); font-size: 1.5rem; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+        .data-card h2::before { content: ''; width: 4px; height: 25px; background: var(--accent); border-radius: 4px; }
+
+        .table-container {
+            max-height: 400px; /* الارتفاع الأقصى للجدول قبل ظهور السكرول */
+            overflow-y: auto;
+            border-radius: 12px;
+            border: 1px solid var(--bg-light);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        
+        thead th {
+            position: sticky;
+            top: 0;
+            background:rgb(232 231 231 / 51%);
+            color: var(--primary);
+            padding: 18px;
+            text-align: right;
+            z-index: 2;
+        }
+
+        tbody td {
+            padding: 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        tbody tr:hover { background-color: #fffafb; }
+
+        .val-badge { 
+            background: #fff0f1; 
+            color: var(--accent); 
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            font-weight: 700;
+            border: 1px solid rgba(216, 19, 36, 0.1);
+        }
+
+        /* تخصيص سكرول بار الجدول */
+        .table-container::-webkit-scrollbar { width: 6px; }
+        .table-container::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+        td{
+            color: #27ae60; 
+            font-weight: bold;
+        }
+
+        /* التجاوب */
+        @media (max-width: 992px) {
+            .container { grid-template-columns: 1fr; }
+            body { padding: 20px 0; }
+        }
